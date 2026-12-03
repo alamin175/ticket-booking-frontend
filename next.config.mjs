@@ -1,4 +1,5 @@
-const API = process.env.API_URL || 'http://localhost:5000'
+// Trailing slashes would produce `//api/...`, which Vercel 308-redirects back to the browser in a loop.
+const API = (process.env.API_URL || 'http://localhost:5000').replace(/\/+$/, '')
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
